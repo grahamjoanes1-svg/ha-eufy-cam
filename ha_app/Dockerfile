@@ -2,6 +2,9 @@ FROM node:24-bookworm-slim AS build
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci --ignore-scripts
+# Graham's patched copy: recordings list on busy days (upstream #380)
+COPY patches ./patches
+RUN node patches/recordings-camera-filter.mjs
 COPY tsconfig.json ./
 COPY src ./src
 RUN npm run build && npm prune --omit=dev --ignore-scripts
